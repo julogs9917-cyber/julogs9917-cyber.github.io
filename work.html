@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Work — Julo Acibar Guadalquiver</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b101b;
+      --surface: #131c2e;
+      --surface-2: #19253d;
+      --text: #eef3fb;
+      --muted: #9fb0cb;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Clean, High-Contrast Light Mode */
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #059669;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    [data-theme="light"] body {
+      background: radial-gradient(circle at top right, #e0f2fe, #f8fafc 55%) !important;
+      color: var(--text);
+    }
+
+    [data-theme="light"] header {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* High-contrast gradient for Light Mode */
+    [data-theme="light"] .brand,
+    [data-theme="light"] .brand:visited {
+      background: linear-gradient(135deg, #0f172a 25%, #0284c7 80%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    [data-theme="light"] .nav-links a {
+      color: #475569;
+    }
+
+    [data-theme="light"] .nav-links a:hover,
+    [data-theme="light"] .nav-links a.active {
+      color: #0284c7;
+    }
+
+    [data-theme="light"] .cover-glow {
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.12), rgba(5, 150, 105, 0.04) 55%, transparent 70%);
+    }
+
+    [data-theme="light"] .bg-tool {
+      color: rgba(2, 132, 199, 0.09);
+    }
+
+    [data-theme="light"] .tag {
+      background: rgba(2, 132, 199, 0.1);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.25);
+    }
+
+    [data-theme="light"] h1 {
+      background: linear-gradient(120deg, #0f172a 25%, #0284c7 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    [data-theme="light"] .about-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    [data-theme="light"] .about-box p {
+      color: #334155;
+    }
+
+    [data-theme="light"] .btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+    }
+
+    [data-theme="light"] .btn-ghost {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .theme-toggle {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: var(--border);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #162847, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .bg-tools {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-tool {
+      position: absolute;
+      color: rgba(56, 189, 248, 0.06);
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.08em;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bg-tool svg {
+      width: 68px;
+      height: 68px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .bg-tool span { font-size: 0.78rem; text-transform: uppercase; }
+
+    .t-sql    { top: 14%; left: 3%;  transform: rotate(-8deg); }
+    .t-excel  { top: 44%; left: 2%;  transform: rotate(6deg); }
+    .t-python { top: 74%; left: 4%;  transform: rotate(-5deg); }
+    .t-sheets   { top: 18%; right: 3%; transform: rotate(7deg); }
+    .t-charts   { top: 48%; right: 2%; transform: rotate(-6deg); }
+    .t-bigquery { top: 76%; right: 4%; transform: rotate(5deg); }
+
+    @media (max-width: 1180px) {
+      .bg-tools { display: none; }
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 16, 27, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 64px; gap: 16px;
+    }
+
+    /* Cinematic Monogram Logo (fixes the purple visited-link bug) */
+    .brand,
+    .brand:visited,
+    .brand:active {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: linear-gradient(135deg, #f8fafc 20%, #38bdf8 70%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .brand::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    /* Sleek animated underline on hover / active */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Sleek, minimal pill toggle (replaces the boxy emoji button) */
+    .theme-toggle {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="light"] .theme-toggle {
+      background: rgba(15, 23, 42, 0.04);
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    .page-header {
+      padding: 48px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .back-link:hover { border-color: var(--accent); transform: translateX(-2px); }
+
+    section.content-section { padding: 36px 0 48px; }
+    h1 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+    h2 { font-size: 1.5rem; margin-bottom: 18px; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer; font-size: 0.88rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .filter-btn.active { background: var(--accent); color: #06121f; border-color: transparent; font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease;
+      overflow: hidden; position: relative;
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+
+    .card-preview {
+      width: calc(100% + 40px);
+      margin: -20px -20px 6px -20px;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      transition: height 0.35s ease, opacity 0.3s ease;
+    }
+
+    .card-preview img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card:hover .card-preview,
+    .card:focus-within .card-preview {
+      height: 165px;
+      opacity: 1;
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 4px;
+      display: inline-block;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    .card h3 { font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .pill {
+      font-size: 0.78rem; padding: 3px 9px; border-radius: 6px;
+      background: var(--surface-2); color: var(--accent);
+    }
+
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      padding: 8px 12px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0 56px;
+      color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="bg-tools" aria-hidden="true">
+    <div class="bg-tool t-sql">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+      <span>SQL</span>
+    </div>
+    <div class="bg-tool t-excel">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      <span>Excel</span>
+    </div>
+    <div class="bg-tool t-python">
+      <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+      <span>Python</span>
+    </div>
+    <div class="bg-tool t-sheets">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M12 13v4"/></svg>
+      <span>Sheets</span>
+    </div>
+    <div class="bg-tool t-charts">
+      <svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="7" width="3" height="13"/><rect x="16" y="4" width="3" height="16"/></svg>
+      <span>Analytics</span>
+    </div>
+    <div class="bg-tool t-bigquery">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 13v-2M11 13V9M14 13v-4"/></svg>
+      <span>BigQuery</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container">
+      <a class="brand" href="index.html">JAG</a>
+      <div class="nav-links">
+        <a href="index.html">About Me</a>
+        <a href="work.html" class="active">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Selected Work</h1>
+      <a class="back-link" href="index.html">← Back to Cover</a>
+    </div>
+
+    <section id="projects" class="content-section" style="padding-top: 8px;">
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="data">Data & Systems</button>
+        <button class="filter-btn" data-filter="ops">Operations</button>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-category="data">
+          <div class="card-preview">
+            <img src="images/yeobo-system.png" alt="Yeobo Buko House AppSheet system preview" />
+          </div>
+          <h3>Yeobo Buko House Multi-Branch System</h3>
+          <p>AppSheet and Google Sheets inventory management across Maydolong, Macarthur, Oras, and Dolores with automated end-of-day email reporting.</p>
+          <a class="card-link" href="https://github.com/julogs9917-cyber" target="_blank" rel="noopener">View Project →</a>
+          <div class="pills"><span class="pill">AppSheet</span><span class="pill">Google Sheets</span><span class="pill">Apps Script</span></div>
+        </article>
+
+        <article class="card" data-category="ops">
+          <div class="card-preview">
+            <img src="images/crispy-king-lease.png" alt="Crispy King Lease & Relocation Docs preview" />
+          </div>
+          <h3>Crispy King Lease & Relocation Docs</h3>
+          <p>Drafted commercial lease addendums and formal site relocation letters for Brgy. Makiwalo, Palapag, and Jiabong branches.</p>
+          <a class="card-link" href="https://github.com/julogs9917-cyber" target="_blank" rel="noopener">View Project →</a>
+          <div class="pills"><span class="pill">Store Ops</span><span class="pill">Documentation</span></div>
+        </article>
+
+        <article class="card" data-category="ops">
+          <div class="card-preview">
+            <img src="images/branch-records.png" alt="Branch Records & Sales Supervision preview" />
+          </div>
+          <h3>Branch Records & Sales Supervision</h3>
+          <p>Handled weekly/monthly sales analysis as a food retail supervisor and branch customer records at CitySavings Bank.</p>
+          <a class="card-link" href="https://github.com/julogs9917-cyber" target="_blank" rel="noopener">View Project →</a>
+          <div class="pills"><span class="pill">Excel</span><span class="pill">Compliance</span><span class="pill">Scheduling</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack" class="content-section">
+      <h2>Tools & Transition Stack</h2>
+      <div class="skills-wrap">
+        <span class="skill">Microsoft Excel</span>
+        <span class="skill">Google Sheets</span>
+        <span class="skill">AppSheet</span>
+        <span class="skill">Google Apps Script</span>
+        <span class="skill">SQL (Basic–Intermediate)</span>
+        <span class="skill">Google BigQuery</span>
+        <span class="skill">Python Automation</span>
+        <span class="skill">Git & GitHub</span>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="container">
+    <div>
+      <strong>Julo Acibar Guadalquiver</strong><br />
+      <span>Catarman, Northern Samar, Philippines</span>
+    </div>
+    <div>
+      <a href="mailto:julogs9917@gmail.com">julogs9917@gmail.com</a> ·
+      <a href="https://github.com/julogs9917-cyber" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.12 }
+    );
+    cards.forEach((card) => observer.observe(card));
+    // Dark / Light mode toggle with memory across pages
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === "light") {
+        root.setAttribute("data-theme", "light");
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark";
+      } else {
+        root.removeAttribute("data-theme");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light";
+      }
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    // Load saved theme (defaults to dark)
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+      applyTheme(current === "light" ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
