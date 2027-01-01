@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julo Acibar Guadalquiver — About Me</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style> /* Clean, High-Contrast Light Mode */
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #059669;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    [data-theme="light"] body {
+      background: radial-gradient(circle at top right, #e0f2fe, #f8fafc 55%) !important;
+      color: var(--text);
+    }
+
+    [data-theme="light"] header {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* High-contrast gradient for Light Mode */
+    [data-theme="light"] .brand,
+    [data-theme="light"] .brand:visited {
+      background: linear-gradient(135deg, #0f172a 25%, #0284c7 80%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    [data-theme="light"] .nav-links a {
+      color: #475569;
+    }
+
+    [data-theme="light"] .nav-links a:hover,
+    [data-theme="light"] .nav-links a.active {
+      color: #0284c7;
+    }
+
+    [data-theme="light"] .cover-glow {
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.12), rgba(5, 150, 105, 0.04) 55%, transparent 70%);
+    }
+
+    [data-theme="light"] .bg-tool {
+      color: rgba(2, 132, 199, 0.09);
+    }
+
+    [data-theme="light"] .tag {
+      background: rgba(2, 132, 199, 0.1);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.25);
+    }
+
+    [data-theme="light"] h1 {
+      background: linear-gradient(120deg, #0f172a 25%, #0284c7 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    [data-theme="light"] .about-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    * Fix washed-out bold phrases inside About box in Light Mode */
+    [data-theme="light"] .about-box,
+    [data-theme="light"] .about-box p,
+    [data-theme="light"] .about-box strong,
+    [data-theme="light"] .about-box b {
+      color: #0f172a !important;
+      opacity: 1 !important;
+      -webkit-text-fill-color: #0f172a;
+    }
+
+    [data-theme="light"] .about-box strong {
+      color: #0369a1 !important;
+      -webkit-text-fill-color: #0369a1;
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+    }
+
+    [data-theme="light"] .btn-ghost {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .theme-toggle {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: var(--border);
+    }
+    :root {
+      --bg: #0b101b;
+      --surface: #131c2e;
+      --surface-2: #19253d;
+      --text: #eef3fb;
+      --muted: #899ab6;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #162847, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+      
+    h1, h2, h3, .brand {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Translucent side watermarks for desktop */
+    .bg-tools {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-tool {
+      position: absolute;
+      color: rgba(56, 189, 248, 0.06);
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.08em;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bg-tool svg {
+      width: 68px;
+      height: 68px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .bg-tool span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .t-sql    { top: 14%; left: 3%;  transform: rotate(-8deg); }
+    .t-excel  { top: 44%; left: 2%;  transform: rotate(6deg); }
+    .t-python { top: 74%; left: 4%;  transform: rotate(-5deg); }
+
+    .t-sheets   { top: 18%; right: 3%; transform: rotate(7deg); }
+    .t-charts   { top: 48%; right: 2%; transform: rotate(-6deg); }
+    .t-bigquery { top: 76%; right: 4%; transform: rotate(5deg); }
+
+    @media (max-width: 1180px) {
+      .bg-tools { display: none; }
+    }
+
+    header, main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container { max-width: 980px; width: 100%; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 27, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] header {
+      background: rgba(248, 250, 252, 0.92);
+    }
+
+    /* Cinematic Monogram Logo (fixes the purple visited-link bug) */
+    .brand,
+    .brand:visited,
+    .brand:active {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: linear-gradient(135deg, #f8fafc 20%, #38bdf8 70%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .brand::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 64px;
+      padding: 10px 0;
+      gap: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      position: relative;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    /* Sleek animated underline on hover / active */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* Sleek, minimal pill toggle (replaces the boxy emoji button) */
+    .theme-toggle {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="light"] .theme-toggle {
+      background: rgba(15, 23, 42, 0.04);
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 36px 0;
+    }
+
+    .cover-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.04) 55%, transparent 70%);
+      top: 12%;
+      right: 4%;
+      filter: blur(40px);
+      pointer-events: none;
+      animation: pulseGlow 7s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes pulseGlow {
+      0%   { transform: scale(1) translate(0, 0); opacity: 0.65; }
+      100% { transform: scale(1.18) translate(-20px, 18px); opacity: 1; }
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 44px;
+    }
+
+    .hero-text { flex: 1; }
+
+    .anim-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
+    .delay-5 { animation-delay: 0.7s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+      animation: blinkDot 2s ease-in-out infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+      line-height: 1.12;
+      margin-bottom: 10px;
+      background: linear-gradient(120deg, #ffffff 30%, #38bdf8 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .type-line {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 600;
+      color: var(--accent-2);
+      min-height: 1.8em;
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: cursorBlink 0.8s step-end infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .about-box {
+      background: rgba(19, 28, 46, 0.72);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      max-width: 64ch;
+      backdrop-filter: blur(6px);
+    }
+
+    .about-box p { color: var(--muted); font-size: 0.98rem; }
+    .about-box strong { color: var(--text); }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 11px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;
+      border: 1px solid var(--border); cursor: pointer; font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #06121f;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+    .btn-ghost { background: var(--surface); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .avatar-wrap {
+      flex-shrink: 0;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      animation: fadeUp 0.85s ease 0.3s forwards, floatAvatar 5s ease-in-out 1.1s infinite;
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: var(--surface-2);
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      nav {
+        flex-wrap: nowrap;
+        min-height: 58px;
+        padding: 8px 0;
+        gap: 10px;
+      }
+
+      .brand,
+      .brand:visited,
+      .brand:active {
+        font-size: 1rem;
+        letter-spacing: 0.14em;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px;
+        padding-bottom: 2px;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .theme-toggle {
+        padding: 6px 11px;
+        font-size: 0.68rem;
+        flex-shrink: 0;
+      }
+
+      main {
+        padding: 28px 0 44px;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 22px;
+      }
+
+      .about-box {
+        text-align: left;
+        padding: 16px 18px;
+        margin-bottom: 20px;
+      }
+
+      .actions {
+        justify-content: center;
+        width: 100%;
+        gap: 10px;
+      }
+
+      .actions .btn {
+        flex: 1 1 140px;
+        text-align: center;
+      }
+
+      .avatar-wrap {
+        width: 168px;
+        height: 168px;
+      }
+
+      h1 {
+        font-size: clamp(1.85rem, 8vw, 2.4rem);
+      }
+    }
+
+    [data-theme="light"] .about-box p,
+    [data-theme="light"] .about-box strong,
+    [data-theme="light"] .about-box b {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      opacity: 1 !important;
+    }
+
+    [data-theme="light"] .about-box strong {
+      color: #0369a1 !important;
+      -webkit-text-fill-color: #0369a1 !important;
+      font-weight: 700;
+    }
+  </style>
+  </style>
+</head>
+<body>
+  <div class="bg-tools" aria-hidden="true">
+    <div class="bg-tool t-sql">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+      <span>SQL</span>
+    </div>
+    <div class="bg-tool t-excel">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      <span>Excel</span>
+    </div>
+    <div class="bg-tool t-python">
+      <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+      <span>Python</span>
+    </div>
+    <div class="bg-tool t-sheets">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M12 13v4"/></svg>
+      <span>Sheets</span>
+    </div>
+    <div class="bg-tool t-charts">
+      <svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="7" width="3" height="13"/><rect x="16" y="4" width="3" height="16"/></svg>
+      <span>Analytics</span>
+    </div>
+    <div class="bg-tool t-bigquery">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 13v-2M11 13V9M14 13v-4"/></svg>
+      <span>BigQuery</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container">
+      <a class="brand" href="index.html">JAG</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">About Me</a>
+        <a href="work.html">Projects</a>
+        <a href="work.html#stack">Stack</a>
+        <a href="work.html#contact">Contact</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light mode">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="cover-glow" aria-hidden="true"></div>
+    <div class="container hero">
+      <div class="hero-text">
+        <span class="tag anim-in delay-1">
+          <span class="status-dot"></span>
+          About Me • Portfolio Cover
+        </span>
+
+        <h1 class="anim-in delay-2">Julo Acibar Guadalquiver</h1>
+
+        <div class="type-line anim-in delay-3" aria-live="polite">
+          <span id="typed-role"></span><span class="cursor"></span>
+        </div>
+
+        <div class="about-box anim-in delay-4">
+          <p>
+            Hi, I'm <strong>Julo</strong> — a food retail supervisor and former banking associate based in the Philippines,
+            focused on turning day-to-day branch operations, inventory logs, and sales records into
+            <strong>clean, automated reporting systems</strong> using Excel, Google Sheets, AppSheet, and SQL.
+          </p>
+        </div>
+
+        <div class="actions anim-in delay-5">
+          <a class="btn btn-primary" href="work.html">Explore My Work</a>
+          <a class="btn btn-ghost" href="work.html#contact">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="avatar-wrap">
+        <img
+          src="images/Profile.jfif"
+          alt="Julo Acibar Guadalquiver"
+          class="avatar"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22230%22 height=%22230%22><rect width=%22230%22 height=%22230%22 fill=%22%2319253d%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-size=%2256%22 font-weight=%22bold%22>JAG</text></svg>'"
+        />
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const roles = [
+      "Operations & Retail Supervisor",
+      "AppSheet & Sheets Automation Builder",
+      "SQL & Spreadsheet Reporting Specialist"
+    ];
+    const typedEl = document.getElementById("typed-role");
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        typedEl.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        typedEl.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 38 : 68);
+    }
+    typeLoop();
+    // Dark / Light mode toggle with memory across pages
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === "light") {
+        root.setAttribute("data-theme", "light");
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark";
+      } else {
+        root.removeAttribute("data-theme");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light";
+      }
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    // Load saved theme (defaults to dark)
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+      applyTheme(current === "light" ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
